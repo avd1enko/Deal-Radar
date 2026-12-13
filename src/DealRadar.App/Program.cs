@@ -67,7 +67,7 @@ var offer = ProviderResponseLoader.Load(productJson, provider.Id, product.Id);
 if (offer.Available && offer.Price.Currency == jsonConfig.Currency)
 {
     decimal price = offer.Price.AmountMinor / 100m;
-    Console.WriteLine($"Лучшее предложение: {offer.ProviderId} — {price:F2} {offer.Price.Currency}");
+    Console.WriteLine($"Лучшее предложение: {offer.ProviderId} = {price:F2} {offer.Price.Currency}");
 }
 else
 {
