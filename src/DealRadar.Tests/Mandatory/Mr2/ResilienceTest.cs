@@ -38,22 +38,22 @@ public class ResilienceTest
     public async Task RetryRecoversFromServerError()
     {
         using var server = MockPartnerServer.Start(0);
-        using var httpClient = new HttpClient();
+        var handler = new FailFirstRequestHandler
+        {
+            InnerHandler = new HttpClientHandler()
+        };
+        using var httpClient = new HttpClient(handler);
 
-        var url = $"http://localhost:{server.Port}/provider-a/offers";
+        var provider = new ProviderConfig(
+            "provider-a", $"http://localhost:{server.Port}/provider-a/offers");
         var product = new ProductConfig("headphones-x", 700000);
 
-        var firstProvider = new ProviderConfig("provider-a", url + "?mode=500");
-        var first = await OfferApiClient.GetProviderOffersAsync(
-            httpClient, firstProvider, product, retryCount: 0);
+        var result = await OfferApiClient.GetProviderOffersAsync(
+            httpClient, provider, product, retryCount: 1);
 
-        Assert.Contains("500", first.Error?.Message ?? "");
-
-        var secondProvider = new ProviderConfig("provider-a", url);
-        var second = await OfferApiClient.GetProviderOffersAsync(
-            httpClient, secondProvider, product, retryCount: 0);
-
-        Assert.Single(second.Offers);
+        Assert.Equal(2, handler.RequestCount);
+        Assert.Null(result.Error);
+        Assert.Single(result.Offers);
     }
 
     [Fact(DisplayName = "Ошибка 429 не теряется")]
@@ -115,5 +115,24 @@ public class ResilienceTest
 
         Assert.Equal(2, results.Sum(result => result.Offers.Count));
         Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(8));
+    }
+    private sealed class FailFirstRequestHandler : DelegatingHandler
+    {
+        public int RequestCount { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestCount++;
+
+            if (RequestCount == 1)
+            {
+                var url = new UriBuilder(request.RequestUri!);
+                url.Query = $"{url.Query.TrimStart('?')}&mode=500";
+                request.RequestUri = url.Uri;
+            }
+
+            return base.SendAsync(request, cancellationToken);
+        }
     }
 }
