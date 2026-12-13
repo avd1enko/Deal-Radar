@@ -38,7 +38,7 @@ try
 {
     cliArgs = CliParser.Parse(args);
     jsonConfig = JsonConfigLoader.Load(cliArgs.Config);
-    
+
 }
 catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is JsonException)
 {
@@ -56,7 +56,7 @@ if (product is null)
 
 async Task<string> GetOfferJsonAsync(HttpClient httpClient, ProviderConfig providerConfig, ProductConfig productConfig)
 {
-    var url = new UriBuilder(providerConfig.Url) { Query = $"product={Uri.EscapeDataString(productConfig.Id)}"};
+    var url = new UriBuilder(providerConfig.Url) { Query = $"product={Uri.EscapeDataString(productConfig.Id)}" };
     return await httpClient.GetStringAsync(url.Uri);
 }
 

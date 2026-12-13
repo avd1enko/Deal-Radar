@@ -11,7 +11,7 @@ public static class CliParser
         string? product = null;
         bool all = false;
         string? notifyFile = null;
-        
+
         if (args.Length == 0)
         {
             throw new ArgumentException("No arguments provided");
