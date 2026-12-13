@@ -61,13 +61,7 @@ if (product is null)
 }
 
 using var httpClient = new HttpClient { Timeout = TimeSpan.FromMilliseconds(jsonConfig.TimeoutMs) };
-var tasks = new List<Task<ProviderResult>>();
-foreach (var provider in jsonConfig.Providers)
-{
-    tasks.Add(OfferApiClient.GetProviderOffersAsync(httpClient, provider, product, jsonConfig.RetryCount));
-}
-
-var results = await Task.WhenAll(tasks);
+var results = await OfferApiClient.GetAllProviderOffersAsync(httpClient, jsonConfig.Providers, product, jsonConfig.RetryCount);
 var providerErrors = CollectAndPrintProviderErrors(results);
 
 if (providerErrors.Count == results.Length)

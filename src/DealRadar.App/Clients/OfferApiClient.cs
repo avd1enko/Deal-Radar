@@ -65,5 +65,16 @@ public class OfferApiClient
             }
         }
     }
+    public static Task<ProviderResult[]> GetAllProviderOffersAsync(
+        HttpClient httpClient, ProviderConfig[] providers, ProductConfig product, int retryCount)
+    {
+        var tasks = new List<Task<ProviderResult>>();
 
+        foreach (var provider in providers)
+        {
+            tasks.Add(GetProviderOffersAsync(httpClient, provider, product, retryCount));
+        }
+
+        return Task.WhenAll(tasks);
+    }
 }
