@@ -61,7 +61,6 @@ Provider A: { "price": 749000, "currency": "RUB", "deliveryDays": 2, "link": ...
 Provider B: { "items": [{ "cost": { "amount": ..., "currencyCode": ... }, "shipping": { "days": ... } }] }
 Provider C: { "offers": [{ "price_rub_minor": ..., "in_stock": true, "delivery_days": ..., "deeplink": ... }] }
 ```
-
 Все три формата превращаются в один `Offer`. Это паттерн **Adapter** — самая
 частая работа при интеграции с чужими API.
 

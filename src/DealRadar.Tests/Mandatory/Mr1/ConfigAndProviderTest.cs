@@ -108,7 +108,7 @@ public class ConfigAndProviderTest
             }
             """;
 
-        var offer = ProviderResponseLoader.Load(productJson, provider: "provider-a", product: "headphones-x");
+        var offer = ProviderALoader.LoadA(productJson, provider: "provider-a", product: "headphones-x");
 
         Assert.Equal("headphones-x", offer.ProductId);
         Assert.Equal("provider-a", offer.ProviderId);

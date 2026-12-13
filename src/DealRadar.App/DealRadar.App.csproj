@@ -7,7 +7,4 @@
     <RootNamespace>$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
-  <ItemGroup>
-    <Folder Include="Client\" />
-  </ItemGroup>
 </Project>
