@@ -15,7 +15,7 @@ public class CliConfigAndProviderTest
     [Fact(DisplayName = "Без --product и --all -> exit code 2")]
     public void MissingProductAndAllExitsWithTwo()
     {
-        var result = CliRunner.Run(new[] { "-config", "config.json" });
+        var result = CliRunner.Run(new[] { "--config", "config.json" });
         Assert.Equal(2, result.ExitCode);
     }
 

@@ -12,6 +12,12 @@ using DealRadar.App.Mock;
 //       поднять алерты и сформировать отчёт.
 // Готовый mock-сервер партнёров можно запустить так:
 //   dotnet run --project src/DealRadar.App -- --mock-server [--port 8085]
+if (args.Length == 1 && args[0] == "--help")
+{
+    Console.WriteLine("Deal radar - поиск лучшей цены");
+    return 0;
+}
+
 if (args.Length > 0 && args[0] == "--mock-server")
 {
     var port = MockPartnerServer.DefaultPort;
