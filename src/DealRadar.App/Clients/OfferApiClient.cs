@@ -28,7 +28,7 @@ public class OfferApiClient
             return new ProviderResult(Array.Empty<OfferModel>(), new ProviderError(provider.Id, ex.Message));
         }
     }
-    
+
     private static async Task<string> GetOfferJsonAsync(HttpClient httpClient, ProviderConfig providerConfig, ProductConfig productConfig, int retryCount)
     {
         var url = new UriBuilder(providerConfig.Url);
@@ -65,5 +65,5 @@ public class OfferApiClient
             }
         }
     }
-    
+
 }

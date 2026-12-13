@@ -13,8 +13,9 @@ public sealed class ProviderBItem
     public required string Url { get; init; }
 }
 
-public record ProviderBCost { 
-    public required long Amount { get; init; } 
-    public required string CurrencyCode { get; init; } 
+public record ProviderBCost
+{
+    public required long Amount { get; init; }
+    public required string CurrencyCode { get; init; }
 }
 public record ProviderBShipping { public required int Days { get; init; } }
