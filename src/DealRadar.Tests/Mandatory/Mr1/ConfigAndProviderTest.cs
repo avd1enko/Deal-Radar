@@ -1,3 +1,6 @@
+using System.Text.Json;
+using DealRadar.App.Parsers.Loaders;
+
 namespace DealRadar.Tests.Mandatory.Mr1;
 
 /// <summary>
@@ -10,31 +13,110 @@ namespace DealRadar.Tests.Mandatory.Mr1;
 /// </summary>
 public class ConfigAndProviderTest
 {
-    [Fact(DisplayName = "Пустые products/providers отклоняются",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Пустые products/providers отклоняются")]
     public void EmptyProductsOrProvidersAreRejected()
     {
-        Assert.Fail("Тест не реализован");
+        var tempFile = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(tempFile,
+                """
+                {
+
+                    "timeoutMs": 2000,
+                    "retryCount": 2,
+                    "currency": "RUB",
+
+                    "providers": [],
+                    "products": []
+                }
+                """);
+
+            Assert.Throws<JsonException>(() => JsonConfigLoader.Load(tempFile));
+        }
+        finally { File.Delete(tempFile); }
     }
 
-    [Fact(DisplayName = "timeoutMs <= 0 и retryCount < 0 отклоняются",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "timeoutMs <= 0 и retryCount < 0 отклоняются")]
     public void InvalidTimeoutOrRetryIsRejected()
     {
-        Assert.Fail("Тест не реализован");
+        var tempFile = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(tempFile,
+                """
+                {
+
+                    "timeoutMs": 0,
+                    "retryCount": -1,
+                    "currency": "RUB",
+
+                    "providers": [
+                    { "id": "provider-a", "url": "http://localhost:8085/provider-a/offers" }
+                    ],
+                    "products": [
+                    { "id": "headphones-x", "targetPriceMinor": 700000 }
+                    ]
+                }
+                """);
+
+            Assert.Throws<JsonException>(() => JsonConfigLoader.Load(tempFile));
+        }
+        finally { File.Delete(tempFile); }
     }
 
-    [Fact(DisplayName = "Отрицательная цена и пустая валюта отклоняются",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Отрицательная цена и пустая валюта отклоняются")]
     public void InvalidMoneyIsRejected()
     {
-        Assert.Fail("Тест не реализован");
+        var tempFile = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(tempFile,
+                """
+                {
+
+                    "timeoutMs": 2000,
+                    "retryCount": 2,
+                    "currency": "",
+
+                    "providers": [
+                    { "id": "provider-a", "url": "http://localhost:8085/provider-a/offers" }
+                    ],
+                    "products": [
+                    { "id": "headphones-x", "targetPriceMinor": -100 }
+                    ]
+                }
+                """);
+
+            Assert.Throws<JsonException>(() => JsonConfigLoader.Load(tempFile));
+        }
+        finally { File.Delete(tempFile); }
     }
 
-    [Fact(DisplayName = "Ответ одного провайдера превращается в Offer",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Ответ одного провайдера превращается в Offer")]
     public void SingleProviderResponseBecomesOffer()
     {
-        Assert.Fail("Тест не реализован");
+        const string productJson =
+            """
+            {
+                "title": "Наушники X",
+                "price": 700,
+                "currency": "USD",
+                "deliveryDays": 2,
+                "inStock": true,
+                "link": "http://localhost:8085/provider-a/offers"
+            }
+            """;
+
+        var offer = ProviderResponseLoader.Load(productJson, provider: "provider-a", product: "headphones-x");
+
+        Assert.Equal("headphones-x", offer.ProductId);
+        Assert.Equal("provider-a", offer.ProviderId);
+        Assert.Equal("Наушники X", offer.Title);
+        Assert.Equal(700L, offer.Price.AmountMinor);
+        Assert.Equal("USD", offer.Price.Currency);
+        Assert.Equal(2, offer.DeliveryDays);
+        Assert.True(offer.Available);
+        Assert.Equal("http://localhost:8085/provider-a/offers", offer.Url);
     }
 }

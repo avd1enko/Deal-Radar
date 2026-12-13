@@ -12,25 +12,68 @@ namespace DealRadar.IntegrationTests.Mandatory.Mr1;
 /// </summary>
 public class CliConfigAndProviderTest
 {
-    [Fact(DisplayName = "Без --product и --all -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Без --product и --all -> exit code 2")]
     public void MissingProductAndAllExitsWithTwo()
     {
-        // var result = CliRunner.Run("--config", "config.json");
-        Assert.Fail("Тест не реализован");
+        var result = CliRunner.Run(new[] { "-config", "config.json" });
+        Assert.Equal(2, result.ExitCode);
     }
 
-    [Fact(DisplayName = "Неизвестный товар -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Неизвестный товар -> exit code 2")]
     public void UnknownProductExitsWithTwo()
     {
-        Assert.Fail("Тест не реализован");
+        var tempFile = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(tempFile,
+                """
+                {
+
+                    "timeoutMs": 2000,
+                    "retryCount": 2,
+                    "currency": "RUB",
+
+                    "providers": [
+                    { "id": "provider-a", "url": "http://localhost:8085/provider-a/offers" }
+                    ],
+                    "products": [
+                    { "id": "headphones-x", "targetPriceMinor": 700000 }
+                    ]
+                }
+                """);
+
+            var result = CliRunner.Run(new[] { "--config", tempFile, "--product", "abcProduct" });
+            Assert.Equal(2, result.ExitCode);
+        }
+        finally { File.Delete(tempFile); }
+
     }
 
-    [Fact(DisplayName = "Битый конфиг -> exit code 2",
-          Skip = "MR1: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Битый конфиг -> exit code 2")]
     public void BrokenConfigExitsWithTwo()
     {
-        Assert.Fail("Тест не реализован");
+        var tempFile = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(tempFile,
+                """
+                {
+                    "timeoutMs": 0,
+                    "retryCount": 2,
+                    "currency": "RUB",
+
+                    "providers": [
+                    { "id": "provider-a", "url": "http://localhost:8085/provider-a/offers" }
+                    ],
+                    "products": [
+                    { "id": "headphones-x", "targetPriceMinor": 700000 }
+                    ]
+                }
+                """);
+
+            var result = CliRunner.Run(new[] { "--config", tempFile, "--product", "headphones-x" });
+            Assert.Equal(2, result.ExitCode);
+        }
+        finally { File.Delete(tempFile); }
     }
 }
