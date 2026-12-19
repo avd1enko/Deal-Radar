@@ -1,5 +1,7 @@
 using System.Text.Json;
+using DealRadar.App;
 using DealRadar.App.Clients;
+using DealRadar.App.DealService;
 using DealRadar.App.Parsers;
 using DealRadar.App.Parsers.Loaders;
 using DealRadar.App.Domain;
@@ -9,9 +11,6 @@ using DealRadar.App.Mock;
 
 // Точка входа в DealRadar.
 
-// TODO: разобрать аргументы (--config, --product, --all, --notify-file, ...),
-//       прочитать JSON-конфиг, опросить провайдеров, выбрать лучшее предложение,
-//       поднять алерты и сформировать отчёт.
 // Готовый mock-сервер партнёров можно запустить так:
 //   dotnet run --project src/DealRadar.App -- --mock-server [--port 8085]
 if (args.Length == 1 && args[0] == "--help")
@@ -54,46 +53,4 @@ catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is
     return 2;
 }
 
-var product = jsonConfig.Products.FirstOrDefault(p => p.Id == cliArgs.Product);
-if (product is null)
-{
-    return 2;
-}
-
-using var httpClient = new HttpClient { Timeout = TimeSpan.FromMilliseconds(jsonConfig.TimeoutMs) };
-var results = await OfferApiClient.GetAllProviderOffersAsync(httpClient, jsonConfig.Providers, product, jsonConfig.RetryCount);
-var providerErrors = CollectAndPrintProviderErrors(results);
-
-if (providerErrors.Count == results.Length)
-{
-    return 1;
-}
-
-var bestOffer = OfferSelector.FindBest(results.SelectMany(result => result.Offers), jsonConfig.Currency);
-
-if (bestOffer is not null)
-{
-    decimal price = bestOffer.Price.AmountMinor / 100m;
-    Console.WriteLine($"Лучшее предложение: {bestOffer.ProviderId} = {price:F2} {bestOffer.Price.Currency}");
-}
-else
-{
-    Console.WriteLine("Подходящих предложений нет");
-}
-return 0;
-
-static List<ProviderError> CollectAndPrintProviderErrors(IReadOnlyList<ProviderResult> results)
-{
-    var errors = new List<ProviderError>();
-
-    foreach (var result in results)
-    {
-        if (result.Error is not null)
-        {
-            errors.Add(result.Error);
-            Console.Error.WriteLine($"{result.Error.ProviderId}: {result.Error.Message}");
-        }
-    }
-
-    return errors;
-}
+return await DealSearchCommand.RunAsync(cliArgs, jsonConfig);
