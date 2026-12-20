@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.Json;
 
 namespace DealRadar.App.Mock;
 
@@ -127,6 +128,29 @@ public sealed class MockPartnerServer : IDisposable
                 if (path == "/")
                 {
                     await WriteAsync(stream, HttpOk, "text/plain; charset=utf-8", IndexHelpText());
+                    return;
+                }
+
+                if (path == "/fx")
+                {
+                    var from = query.GetValueOrDefault("from");
+                    var to = query.GetValueOrDefault("to");
+
+                    decimal? rate = (from, to) switch
+                    {
+                        ("USD", "RUB") => 86m,
+                        ("RUB", "USD") => 1m / 86m,
+                        _ => null
+                    };
+
+                    if (rate is null)
+                    {
+                        await WriteAsync(stream, HttpNotFound, "application/json; charset=utf-8",
+                            """{"error":"unsupported currency pair"}""");
+                        return;
+                    }
+                    var json = JsonSerializer.Serialize(new { rate });
+                    await WriteAsync(stream, HttpOk, "application/json; charset=utf-8", json);
                     return;
                 }
 

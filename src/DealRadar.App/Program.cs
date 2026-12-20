@@ -7,6 +7,7 @@ using DealRadar.App.Parsers.Loaders;
 using DealRadar.App.Domain;
 using DealRadar.App.Domain.Offer;
 using DealRadar.App.Domain.Providers;
+using DealRadar.App.HttpService;
 using DealRadar.App.Mock;
 
 // Точка входа в DealRadar.
@@ -52,5 +53,9 @@ catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is
     Console.Error.WriteLine(ex.Message);
     return 2;
 }
-
+if (cliArgs.Server)
+{
+    await DealHttpService.RunAsync(jsonConfig);
+    return 0;
+}
 return await DealSearchCommand.RunAsync(cliArgs, jsonConfig);

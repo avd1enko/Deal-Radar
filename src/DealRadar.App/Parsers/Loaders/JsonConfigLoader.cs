@@ -26,6 +26,15 @@ public static class JsonConfigLoader
             throw new JsonException("must be at least one provider");
         }
 
+        if (config.Providers.Any(provider =>
+                provider is null ||
+                string.IsNullOrWhiteSpace(provider.Id) ||
+                !Uri.TryCreate(provider.Url, UriKind.Absolute, out var url) ||
+                url.Scheme is not ("http" or "https")))
+        {
+            throw new JsonException("Each provider must have an ID and a valid HTTP or HTTPS URL");
+        }
+
         if (config.TimeoutMs <= 0)
         {
             throw new JsonException("timeoutMs must be greater than zero");
@@ -44,6 +53,12 @@ public static class JsonConfigLoader
         if (config.Products.Any(product => product is null || product.TargetPriceMinor < 0))
         {
             throw new JsonException("Each product must have a non-negative targetPriceMinor");
+        }
+
+        if (config.FxUrl is Uri fxUrl &&
+            (!fxUrl.IsAbsoluteUri || fxUrl.Scheme is not ("http" or "https")))
+        {
+            throw new JsonException();
         }
 
         return config;

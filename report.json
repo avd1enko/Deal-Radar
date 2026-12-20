@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-20T09:54:37.618268+00:00",
+  "products": [
+    {
+      "id": "headphones-x",
+      "targetPriceMinor": 700000
+    },
+    {
+      "id": "laptop-pro",
+      "targetPriceMinor": 12000000
+    },
+    {
+      "id": "coffee-machine",
+      "targetPriceMinor": 3500000
+    }
+  ],
+  "offers": [
+    {
+      "productId": "headphones-x",
+      "providerId": "provider-a",
+      "title": "\u041D\u0430\u0443\u0448\u043D\u0438\u043A\u0438 X (a)",
+      "price": {
+        "amountMinor": 749000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-a.example/headphones-x",
+      "available": true,
+      "deliveryDays": 2
+    },
+    {
+      "productId": "headphones-x",
+      "providerId": "provider-b",
+      "title": "\u041D\u0430\u0443\u0448\u043D\u0438\u043A\u0438 X (b)",
+      "price": {
+        "amountMinor": 739000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-b.example/headphones-x",
+      "available": true,
+      "deliveryDays": 5
+    },
+    {
+      "productId": "headphones-x",
+      "providerId": "provider-c",
+      "title": "\u041D\u0430\u0443\u0448\u043D\u0438\u043A\u0438 X (c)",
+      "price": {
+        "amountMinor": 739000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-c.example/headphones-x",
+      "available": true,
+      "deliveryDays": 3
+    },
+    {
+      "productId": "laptop-pro",
+      "providerId": "provider-a",
+      "title": "\u041D\u043E\u0443\u0442\u0431\u0443\u043A Pro (a)",
+      "price": {
+        "amountMinor": 12990000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-a.example/laptop-pro",
+      "available": true,
+      "deliveryDays": 7
+    },
+    {
+      "productId": "laptop-pro",
+      "providerId": "provider-b",
+      "title": "\u041D\u043E\u0443\u0442\u0431\u0443\u043A Pro (b)",
+      "price": {
+        "amountMinor": 12490000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-b.example/laptop-pro",
+      "available": true,
+      "deliveryDays": 10
+    },
+    {
+      "productId": "laptop-pro",
+      "providerId": "provider-c",
+      "title": "\u041D\u043E\u0443\u0442\u0431\u0443\u043A Pro (c)",
+      "price": {
+        "amountMinor": 12100000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-c.example/laptop-pro",
+      "available": false,
+      "deliveryDays": 1
+    },
+    {
+      "productId": "coffee-machine",
+      "providerId": "provider-a",
+      "title": "\u041A\u043E\u0444\u0435\u043C\u0430\u0448\u0438\u043D\u0430 (a)",
+      "price": {
+        "amountMinor": 3490000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-a.example/coffee-machine",
+      "available": true,
+      "deliveryDays": 3
+    },
+    {
+      "productId": "coffee-machine",
+      "providerId": "provider-b",
+      "title": "\u041A\u043E\u0444\u0435\u043C\u0430\u0448\u0438\u043D\u0430 (b)",
+      "price": {
+        "amountMinor": 3490000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-b.example/coffee-machine",
+      "available": true,
+      "deliveryDays": 3
+    },
+    {
+      "productId": "coffee-machine",
+      "providerId": "provider-c",
+      "title": "\u041A\u043E\u0444\u0435\u043C\u0430\u0448\u0438\u043D\u0430 (c)",
+      "price": {
+        "amountMinor": 3990000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-c.example/coffee-machine",
+      "available": true,
+      "deliveryDays": 1
+    }
+  ],
+  "bestOffer": {
+    "headphones-x": {
+      "productId": "headphones-x",
+      "providerId": "provider-c",
+      "title": "\u041D\u0430\u0443\u0448\u043D\u0438\u043A\u0438 X (c)",
+      "price": {
+        "amountMinor": 739000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-c.example/headphones-x",
+      "available": true,
+      "deliveryDays": 3
+    },
+    "laptop-pro": {
+      "productId": "laptop-pro",
+      "providerId": "provider-b",
+      "title": "\u041D\u043E\u0443\u0442\u0431\u0443\u043A Pro (b)",
+      "price": {
+        "amountMinor": 12490000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-b.example/laptop-pro",
+      "available": true,
+      "deliveryDays": 10
+    },
+    "coffee-machine": {
+      "productId": "coffee-machine",
+      "providerId": "provider-a",
+      "title": "\u041A\u043E\u0444\u0435\u043C\u0430\u0448\u0438\u043D\u0430 (a)",
+      "price": {
+        "amountMinor": 3490000,
+        "currency": "RUB"
+      },
+      "url": "https://partner-a.example/coffee-machine",
+      "available": true,
+      "deliveryDays": 3
+    }
+  },
+  "alerts": [
+    {
+      "type": "target_price_reached",
+      "productId": "coffee-machine",
+      "providerId": "provider-a",
+      "price": {
+        "amountMinor": 3490000,
+        "currency": "RUB"
+      }
+    }
+  ],
+  "providerErrors": [],
+  "status": "success"
+}

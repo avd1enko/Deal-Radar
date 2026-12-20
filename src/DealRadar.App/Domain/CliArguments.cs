@@ -6,4 +6,6 @@ public sealed class CliArguments
     public string? Product { get; init; }
     public bool All { get; init; }
     public string? NotifyFile { get; init; }
+    public string? WebhookUrl { get; init; }
+    public bool Server { get; init; }
 }
