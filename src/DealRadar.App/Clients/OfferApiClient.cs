@@ -28,6 +28,7 @@ public class OfferApiClient
             var json = await GetOfferJsonAsync(httpClient, provider, product, retryCount);
             IReadOnlyList<OfferModel> providerOffers = provider.Id switch
             {
+                "provider-a" when json.Trim() == "{}" => [],
                 "provider-a" => new[] { ProviderALoader.LoadA(json, provider.Id, product.Id) },
                 "provider-b" => ProviderBLoader.LoadB(json, provider.Id, product.Id),
                 "provider-c" => ProviderCLoader.LoadC(json, provider.Id, product.Id),
