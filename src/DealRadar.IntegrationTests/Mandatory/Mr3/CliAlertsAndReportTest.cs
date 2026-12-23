@@ -81,7 +81,7 @@ public class CliAlertsAndReportTest
                 "retryCount": 0,
                 "currency": "RUB",
                 "providers": [
-                  { "id": "provider-a", "url": "http://localhost:{{port}}/provider-a/offers" }
+                  { "id": "provider-a", "url": "http://127.0.0.1:{{port}}/provider-a/offers" }
                 ],
                 "products": [
                   { "id": "coffee-machine", "targetPriceMinor": 3490000 }

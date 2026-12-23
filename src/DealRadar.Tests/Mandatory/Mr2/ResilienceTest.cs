@@ -20,9 +20,9 @@ public class ResilienceTest
 
         var product = new ProductConfig("headphones-x", 700000);
         var slowProvider = new ProviderConfig(
-            "provider-b", $"http://localhost:{server.Port}/provider-b/offers?mode=slow");
+            "provider-b", $"http://127.0.0.1:{server.Port}/provider-b/offers?mode=slow");
         var fastProvider = new ProviderConfig(
-            "provider-a", $"http://localhost:{server.Port}/provider-a/offers");
+            "provider-a", $"http://127.0.0.1:{server.Port}/provider-a/offers");
 
         var slowTask = OfferApiClient.GetProviderOffersAsync(httpClient, slowProvider, product, 0);
         var fastTask = OfferApiClient.GetProviderOffersAsync(httpClient, fastProvider, product, 0);
@@ -45,7 +45,7 @@ public class ResilienceTest
         using var httpClient = new HttpClient(handler);
 
         var provider = new ProviderConfig(
-            "provider-a", $"http://localhost:{server.Port}/provider-a/offers");
+            "provider-a", $"http://127.0.0.1:{server.Port}/provider-a/offers");
         var product = new ProductConfig("headphones-x", 700000);
 
         var result = await OfferApiClient.GetProviderOffersAsync(
@@ -63,7 +63,7 @@ public class ResilienceTest
         using var httpClient = new HttpClient();
 
         var provider = new ProviderConfig(
-            "provider-a", $"http://localhost:{server.Port}/provider-a/offers?mode=429");
+            "provider-a", $"http://127.0.0.1:{server.Port}/provider-a/offers?mode=429");
         var product = new ProductConfig("headphones-x", 700000);
 
         var result = await OfferApiClient.GetProviderOffersAsync(
@@ -78,7 +78,7 @@ public class ResilienceTest
         using var server = MockPartnerServer.Start(0);
         using var httpClient = new HttpClient();
 
-        var url = $"http://localhost:{server.Port}";
+        var url = $"http://127.0.0.1:{server.Port}";
         var product = new ProductConfig("headphones-x", 700000);
         var providerA = new ProviderConfig("provider-a", $"{url}/provider-a/offers");
         var providerB = new ProviderConfig("provider-b", $"{url}/provider-b/offers?mode=500");
@@ -100,7 +100,7 @@ public class ResilienceTest
         using var server = MockPartnerServer.Start(0);
         using var httpClient = new HttpClient();
 
-        var url = $"http://localhost:{server.Port}";
+        var url = $"http://127.0.0.1:{server.Port}";
         var product = new ProductConfig("headphones-x", 700000);
         var providers = new[]
         {

@@ -28,9 +28,9 @@ public class CliAdapterAndResilienceTest
                   "currency": "RUB",
 
                   "providers": [
-                  { "id": "provider-a", "url": "http://localhost:{{server.Port}}/provider-a/offers"},
-                  { "id": "provider-b", "url": "http://localhost:{{server.Port}}/provider-b/offers?mode=500"},
-                  { "id": "provider-c", "url": "http://localhost:{{server.Port}}/provider-c/offers"}
+                  { "id": "provider-a", "url": "http://127.0.0.1:{{server.Port}}/provider-a/offers"},
+                  { "id": "provider-b", "url": "http://127.0.0.1:{{server.Port}}/provider-b/offers?mode=500"},
+                  { "id": "provider-c", "url": "http://127.0.0.1:{{server.Port}}/provider-c/offers"}
                   ],
 
                   "products": [
@@ -65,9 +65,9 @@ public class CliAdapterAndResilienceTest
                   "currency": "RUB",
 
                   "providers": [
-                  { "id": "provider-a", "url": "http://localhost:{{server.Port}}/provider-a/offers?mode=500"},
-                  { "id": "provider-b", "url": "http://localhost:{{server.Port}}/provider-b/offers?mode=500"},
-                  { "id": "provider-c", "url": "http://localhost:{{server.Port}}/provider-c/offers?mode=500"}
+                  { "id": "provider-a", "url": "http://127.0.0.1:{{server.Port}}/provider-a/offers?mode=500"},
+                  { "id": "provider-b", "url": "http://127.0.0.1:{{server.Port}}/provider-b/offers?mode=500"},
+                  { "id": "provider-c", "url": "http://127.0.0.1:{{server.Port}}/provider-c/offers?mode=500"}
                   ],
 
                   "products": [
@@ -101,9 +101,9 @@ public class CliAdapterAndResilienceTest
                   "currency": "RUB",
 
                   "providers": [
-                  { "id": "provider-a", "url": "http://localhost:{{server.Port}}/provider-a/offers"},
-                  { "id": "provider-b", "url": "http://localhost:{{server.Port}}/provider-b/offers"},
-                  { "id": "provider-c", "url": "http://localhost:{{server.Port}}/provider-c/offers"}
+                  { "id": "provider-a", "url": "http://127.0.0.1:{{server.Port}}/provider-a/offers"},
+                  { "id": "provider-b", "url": "http://127.0.0.1:{{server.Port}}/provider-b/offers"},
+                  { "id": "provider-c", "url": "http://127.0.0.1:{{server.Port}}/provider-c/offers"}
                   ],
 
                   "products": [

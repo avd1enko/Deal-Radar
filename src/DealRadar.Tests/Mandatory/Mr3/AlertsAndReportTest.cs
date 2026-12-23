@@ -159,7 +159,7 @@ public class AlertsAndReportTest
 
     private static string WriteConfig(string directory, int port, bool withFailedProvider = false)
     {
-        var providerB = withFailedProvider ? $$""", { "id": "provider-b", "url": "http://localhost:{{port}}/provider-b/offers?mode=500" }""" : "";
+        var providerB = withFailedProvider ? $$""", { "id": "provider-b", "url": "http://127.0.0.1:{{port}}/provider-b/offers?mode=500" }""" : "";
 
         var path = Path.Combine(directory, "config.json");
 
@@ -170,7 +170,7 @@ public class AlertsAndReportTest
                 "retryCount": 0,
                 "currency": "RUB",
                 "providers": [
-                  { "id": "provider-a", "url": "http://localhost:{{port}}/provider-a/offers" }{{providerB}}
+                  { "id": "provider-a", "url": "http://127.0.0.1:{{port}}/provider-a/offers" }{{providerB}}
                 ],
                 "products": [
                   { "id": "coffee-machine", "targetPriceMinor": 3490000 }
