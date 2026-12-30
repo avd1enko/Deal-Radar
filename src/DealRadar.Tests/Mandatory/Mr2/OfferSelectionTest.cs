@@ -1,3 +1,5 @@
+using DealRadar.App.Domain.Offer;
+
 namespace DealRadar.Tests.Mandatory.Mr2;
 
 /// <summary>
@@ -14,31 +16,123 @@ namespace DealRadar.Tests.Mandatory.Mr2;
 /// </summary>
 public class OfferSelectionTest
 {
-    [Fact(DisplayName = "Выбирается минимальная цена",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Выбирается минимальная цена")]
     public void CheapestOfferWins()
     {
-        Assert.Fail("Тест не реализован");
+        var expensive = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-a",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 749_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-a/offers",
+            Available = true,
+            DeliveryDays = 2
+        };
+
+        var cheap = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-b",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 739_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-b/offers",
+            Available = true,
+            DeliveryDays = 2
+        };
+
+        var best = OfferSelector.FindBest(new[] { expensive, cheap }, "RUB");
+
+        Assert.Equal("provider-b", best?.ProviderId);
     }
 
-    [Fact(DisplayName = "При равной цене побеждает меньший срок доставки",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "При равной цене побеждает меньший срок доставки")]
     public void DeliveryBreaksPriceTie()
     {
-        Assert.Fail("Тест не реализован");
+        var expensive = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-a",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 739_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-a/offers",
+            Available = true,
+            DeliveryDays = 2
+        };
+
+        var cheap = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-b",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 739_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-b/offers",
+            Available = true,
+            DeliveryDays = 1
+        };
+
+        var best = OfferSelector.FindBest(new[] { expensive, cheap }, "RUB");
+
+        Assert.Equal("provider-b", best?.ProviderId);
     }
 
-    [Fact(DisplayName = "При полном равенстве побеждает меньший providerId",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "При полном равенстве побеждает меньший providerId")]
     public void ProviderIdBreaksFullTie()
     {
-        Assert.Fail("Тест не реализован");
+        var expensive = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-a",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 739_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-a/offers",
+            Available = true,
+            DeliveryDays = 1
+        };
+
+        var cheap = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-b",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 739_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-b/offers",
+            Available = true,
+            DeliveryDays = 1
+        };
+
+        var best = OfferSelector.FindBest(new[] { cheap, expensive }, "RUB");
+
+        Assert.Equal("provider-a", best?.ProviderId);
     }
 
-    [Fact(DisplayName = "Недоступные офферы не учитываются",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Недоступные офферы не учитываются")]
     public void UnavailableOffersAreIgnored()
     {
-        Assert.Fail("Тест не реализован");
+        var expensive = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-a",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 739_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-a/offers",
+            Available = true,
+            DeliveryDays = 1
+        };
+
+        var cheap = new OfferModel
+        {
+            ProductId = "headphones-x",
+            ProviderId = "provider-b",
+            Title = "Наушники X",
+            Price = new Money { AmountMinor = 709_000, Currency = "RUB" },
+            Url = "http://localhost:8085/provider-b/offers",
+            Available = false,
+            DeliveryDays = 1
+        };
+
+        var best = OfferSelector.FindBest(new[] { expensive, cheap }, "RUB");
+
+        Assert.Equal("provider-a", best?.ProviderId);
     }
 }

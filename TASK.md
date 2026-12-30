@@ -40,7 +40,7 @@ mock-провайдера, нормализация в доменную моде
 Money: amountMinor (копейки), currency (RUB)
 Offer: productId, providerId, title, price, url, available, deliveryDays
 ```
-
+        
 `7490.50` рубля — это `749050` копеек, целое число. Никаких `double`
 и `float`: они не умеют точно хранить десятичные дроби, и после нескольких
 операций `0.1 + 0.2` перестаёт равняться `0.3`. В финтехе деньги не хранят
@@ -61,7 +61,6 @@ Provider A: { "price": 749000, "currency": "RUB", "deliveryDays": 2, "link": ...
 Provider B: { "items": [{ "cost": { "amount": ..., "currencyCode": ... }, "shipping": { "days": ... } }] }
 Provider C: { "offers": [{ "price_rub_minor": ..., "in_stock": true, "delivery_days": ..., "deeplink": ... }] }
 ```
-
 Все три формата превращаются в один `Offer`. Это паттерн **Adapter** — самая
 частая работа при интеграции с чужими API.
 

@@ -14,6 +14,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DealRadar.App\DealRadar.App.csproj" />
+    <ProjectReference Include="..\DealRadar.IntegrationTests\DealRadar.IntegrationTests.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
